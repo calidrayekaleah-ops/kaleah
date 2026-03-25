@@ -1,0 +1,17 @@
+<h2>Admin Dashboard</h2>
+
+<div id="orders"></div>
+
+<script>
+setInterval(()=>{
+fetch("php/get_orders.php")
+.then(res=>res.json())
+.then(data=>{
+let html="";
+data.forEach(o=>{
+html+=`<p>${o.item} - ₱${o.total} (${o.status})</p>`;
+});
+orders.innerHTML=html;
+});
+},2000);
+</script>
